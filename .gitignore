@@ -10,10 +10,6 @@
 /storage/framework/sessions/*
 /storage/framework/views/*
 /storage/pail
-/.phpunit.result.cache
-.phpunit.result.cache
-.phpactor.json
-/.phpunit.cache
 /.env
 .env
 .env.backup
@@ -55,7 +51,6 @@ auth.json
 # Unnecessary files
 *.backup*
 *.txt
-*.php
 alur_aplikasi_surat_md.md
 presentasi_sistem_surat.md
 project_progress.md
