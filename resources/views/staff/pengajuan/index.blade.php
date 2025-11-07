@@ -55,11 +55,11 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Status</label>
                             <select name="status" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                                 <option value="">Semua Status</option>
-                                <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-                                <option value="approved_prodi" {{ request('status') == 'approved_prodi' ? 'selected' : '' }}>Disetujui Prodi</option>
-                                <option value="processed" {{ request('status') == 'processed' ? 'selected' : '' }}>Sudah Diproses</option>
-                                <option value="rejected_prodi" {{ request('status') == 'rejected_prodi' ? 'selected' : '' }}>Ditolak Prodi</option>
-                                <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Selesai</option>
+                                @foreach($statuses as $key => $label)
+                                    <option value="{{ $key }}" {{ request('status') == $key ? 'selected' : '' }}>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
 

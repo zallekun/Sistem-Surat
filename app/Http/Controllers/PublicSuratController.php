@@ -141,7 +141,7 @@ class PublicSuratController extends Controller
         $validated = $request->validate($rules);
 
         // Find or create the Mahasiswa record
-        $mahasiswa = Mahasiswa::firstOrCreate(
+        $mahasiswa = Mahasiswa::updateOrCreate(
             ['nim' => $validated['nim']],
             [
                 'nama' => $validated['nama_mahasiswa'],

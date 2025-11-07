@@ -1,0 +1,456 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "fakultas" {
+  + id: BIGINT [PK]
+  --
+  nama_fakultas: VARCHAR(100)
+  kode_fakultas: VARCHAR(20) [Unique]
+  dekan_id: VARCHAR
+  wadek1_id: VARCHAR
+  wadek2_id: VARCHAR
+  wadek3_id: VARCHAR
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "prodi" {
+  + id: BIGINT [PK]
+  --
+  nama_prodi: VARCHAR(100)
+  kode_prodi: VARCHAR(20) [Unique]
+  fakultas_id: BIGINT [FK]
+  kaprodi_id: BIGINT [FK]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "jabatan" {
+  + id: BIGINT [PK]
+  --
+  nama_jabatan: VARCHAR(100)
+  kode_jabatan: VARCHAR(20) [Unique, Nullable]
+  deskripsi: TEXT [Nullable]
+  level: INTEGER [Default: 0]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "users" {
+  + id: BIGINT [PK]
+  --
+  nama: VARCHAR
+  email: VARCHAR [Unique]
+  email_verified_at: TIMESTAMP [Nullable]
+  password: VARCHAR
+  remember_token: VARCHAR [Nullable]
+  jabatan_id: BIGINT [FK, Nullable]
+  prodi_id: BIGINT [FK, Nullable]
+  nip: VARCHAR(20) [Nullable]
+  is_active: BOOLEAN [Default: true]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+  deleted_at: TIMESTAMP [Nullable]
+}
+
+entity "permissions" {
+  + id: BIGINT [PK]
+  --
+  name: VARCHAR
+  guard_name: VARCHAR
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "roles" {
+  + id: BIGINT [PK]
+  --
+  name: VARCHAR
+  deskripsi: VARCHAR [Nullable]
+  guard_name: VARCHAR
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "model_has_permissions" {
+  + permission_id: BIGINT [FK]
+  + model_type: VARCHAR
+  + model_id: BIGINT
+  + team_id: BIGINT [FK, Nullable]
+  --
+}
+
+entity "model_has_roles" {
+  + role_id: BIGINT [FK]
+  + model_type: VARCHAR
+  + model_id: BIGINT
+  + team_id: BIGINT [FK, Nullable]
+  --
+}
+
+entity "role_has_permissions" {
+  + permission_id: BIGINT [FK]
+  + role_id: BIGINT [FK]
+  --
+}
+
+entity "jenis_surat" {
+  + id: BIGINT [PK]
+  --
+  nama_jenis: VARCHAR(100)
+  kode_surat: VARCHAR(20) [Unique]
+  template: TEXT [Nullable]
+  format_nomor: VARCHAR(100) [Nullable]
+  deskripsi: TEXT [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "status_surat" {
+  + id: BIGINT [PK]
+  --
+  nama_status: VARCHAR(50)
+  kode_status: VARCHAR(50) [Unique]
+  warna_status: VARCHAR(20) [Nullable]
+  urutan: INTEGER [Default: 0]
+  deskripsi: TEXT [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "surat" {
+  + id: BIGINT [PK]
+  --
+  nomor_surat: VARCHAR(100) [Unique]
+  tanggal_surat: DATE
+  perihal: VARCHAR
+  tujuan_jabatan_id: BIGINT [FK, Nullable]
+  isi_surat: TEXT [Nullable]
+  tipe_surat: ENUM('masuk', 'keluar')
+  sifat_surat: ENUM('biasa', 'segera', 'sangat_segera', 'rahasia')
+  lampiran: VARCHAR(50) [Nullable]
+  keterangan: TEXT [Nullable]
+  jenis_id: BIGINT [FK, Nullable]
+  status_id: BIGINT [FK, Nullable]
+  created_by: BIGINT [FK]
+  prodi_id: BIGINT [FK, Nullable]
+  fakultas_id: BIGINT [FK, Nullable]
+  asal_surat: VARCHAR(200) [Nullable]
+  nomor_surat_masuk: VARCHAR(100) [Nullable]
+  tanggal_diterima: DATE [Nullable]
+  tujuan: VARCHAR(200) [Nullable]
+  tembusan: VARCHAR [Nullable]
+  file_surat: VARCHAR [Nullable]
+  file_lampiran: VARCHAR [Nullable]
+  status: ENUM('draft', 'review', 'approved', 'rejected', 'sent', 'archived') [Default: 'draft']
+  tanggal_kirim: TIMESTAMP [Nullable]
+  tanggal_arsip: TIMESTAMP [Nullable]
+  updated_by: BIGINT [FK, Nullable]
+  deleted_by: BIGINT [FK, Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+  deleted_at: TIMESTAMP [Nullable]
+}
+
+entity "disposisi" {
+  + id: BIGINT [PK]
+  --
+  surat_id: BIGINT [FK]
+  dari_user: BIGINT [FK]
+  kepada_user: BIGINT [FK]
+  instruksi: TEXT
+  deadline: DATE [Nullable]
+  prioritas: ENUM('rendah', 'normal', 'tinggi', 'urgent') [Default: 'normal']
+  status: ENUM('pending', 'dibaca', 'diproses', 'selesai', 'ditolak') [Default: 'pending']
+  catatan: TEXT [Nullable]
+  tanggal_baca: TIMESTAMP [Nullable]
+  tanggal_selesai: TIMESTAMP [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+  deleted_at: TIMESTAMP [Nullable]
+}
+
+entity "tracking" {
+  + id: BIGINT [PK]
+  --
+  surat_id: BIGINT [FK]
+  user_id: BIGINT [FK]
+  action: VARCHAR(100)
+  keterangan: TEXT [Nullable]
+  data_before: JSON [Nullable]
+  data_after: JSON [Nullable]
+  ip_address: VARCHAR(45) [Nullable]
+  user_agent: VARCHAR [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "template_surat" {
+  + id: BIGINT [PK]
+  --
+  nama_template: VARCHAR(100)
+  jenis_surat_id: BIGINT [FK]
+  konten_template: TEXT
+  variables: JSON [Nullable]
+  is_active: BOOLEAN [Default: true]
+  created_by: BIGINT [FK]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "lampiran" {
+  + id: BIGINT [PK]
+  --
+  surat_id: BIGINT [FK]
+  nama_file: VARCHAR
+  path_file: VARCHAR
+  tipe_file: VARCHAR(50)
+  ukuran_file: BIGINT
+  keterangan: TEXT [Nullable]
+  uploaded_by: BIGINT [FK]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "notifications" {
+  + id: BIGINT [PK]
+  --
+  user_id: BIGINT [FK]
+  type: VARCHAR(50)
+  title: VARCHAR
+  message: TEXT
+  data: JSON [Nullable]
+  is_read: BOOLEAN [Default: false]
+  read_at: TIMESTAMP [Nullable]
+  url: VARCHAR [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "log_aktivitas" {
+  + id: BIGINT [PK]
+  --
+  user_id: BIGINT [FK, Nullable]
+  aktivitas: VARCHAR
+  model_type: VARCHAR(100) [Nullable]
+  model_id: BIGINT [Nullable]
+  old_values: JSON [Nullable]
+  new_values: JSON [Nullable]
+  ip_address: VARCHAR(45) [Nullable]
+  user_agent: TEXT [Nullable]
+  method: VARCHAR(10) [Nullable]
+  url: VARCHAR [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "settings" {
+  + id: BIGINT [PK]
+  --
+  key: VARCHAR(100) [Unique]
+  value: TEXT
+  type: VARCHAR(50) [Default: 'string']
+  group: VARCHAR(50) [Nullable]
+  description: TEXT [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "disposisi_paralel" {
+  + id: BIGINT [PK]
+  --
+  surat_id: BIGINT [FK]
+  dari_jabatan_id: BIGINT [FK]
+  kepada_jabatan_ids: JSON
+  status_per_jabatan: JSON
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "status_histories" {
+  + id: BIGINT [PK]
+  --
+  surat_id: BIGINT [FK]
+  status_id: BIGINT [FK]
+  user_id: BIGINT [FK]
+  keterangan: TEXT [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+  deleted_at: TIMESTAMP [Nullable]
+}
+
+entity "pengajuan_surats" {
+  + id: BIGINT [PK]
+  --
+  mahasiswa_id: BIGINT [FK]
+  tracking_token: VARCHAR(32) [Unique]
+  nim: VARCHAR(20)
+  nama_mahasiswa: VARCHAR(100)
+  email: VARCHAR(100)
+  phone: VARCHAR(20)
+  prodi_id: BIGINT [FK]
+  jenis_surat_id: BIGINT [FK]
+  keperluan: TEXT
+  additional_data: JSON [Nullable]
+  surat_data: JSON [Nullable]
+  status: ENUM('pending', 'processed', 'approved_prodi', 'rejected_prodi', 'approved_fakultas', 'rejected_fakultas', 'sedang_ditandatangani', 'completed', 'rejected', 'submitted', 'pengantar_generated') [Default: 'pending']
+  surat_id: BIGINT [FK, Nullable]
+  surat_generated_id: BIGINT [FK, Nullable]
+  processed_by: BIGINT [FK, Nullable]
+  processed_at: TIMESTAMP [Nullable]
+  approved_by: BIGINT [FK, Nullable]
+  approved_at: TIMESTAMP [Nullable]
+  rejected_by: BIGINT [FK, Nullable]
+  rejected_at: TIMESTAMP [Nullable]
+  rejection_reason: TEXT [Nullable]
+  approved_by_prodi: BIGINT [FK, Nullable]
+  approved_at_prodi: TIMESTAMP [Nullable]
+  rejected_by_prodi: BIGINT [FK, Nullable]
+  rejected_at_prodi: TIMESTAMP [Nullable]
+  rejection_reason_prodi: TEXT [Nullable]
+  approved_by_fakultas: BIGINT [FK, Nullable]
+  approved_at_fakultas: TIMESTAMP [Nullable]
+  rejected_by_fakultas: BIGINT [FK, Nullable]
+  rejected_at_fakultas: TIMESTAMP [Nullable]
+  rejection_reason_fakultas: TEXT [Nullable]
+  notes: TEXT [Nullable]
+  direct_to_fakultas: BOOLEAN [Default: 0]
+  printed_at: TIMESTAMP [Nullable]
+  printed_by: BIGINT [FK, Nullable]
+  completed_at: TIMESTAMP [Nullable]
+  completed_by: BIGINT [FK, Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+  deleted_at: TIMESTAMP [Nullable]
+}
+
+entity "dosen_wali" {
+  + id: BIGINT [PK]
+  --
+  nama: VARCHAR
+  nid: VARCHAR(50) [Unique]
+  prodi_id: BIGINT [FK]
+  is_active: BOOLEAN [Default: true]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "barcode_signatures" {
+  + id: BIGINT [PK]
+  --
+  fakultas_id: BIGINT [FK, Nullable]
+  pejabat_nama: VARCHAR
+  pejabat_nid: VARCHAR [Nullable]
+  pejabat_jabatan: VARCHAR
+  pejabat_pangkat: VARCHAR [Nullable]
+  barcode_path: VARCHAR
+  is_active: BOOLEAN [Default: true]
+  description: TEXT [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "surat_generated" {
+  + id: BIGINT [PK]
+  --
+  pengajuan_id: BIGINT [FK]
+  nomor_surat: VARCHAR [Unique]
+  barcode_signature_id: BIGINT [FK, Nullable]
+  file_path: VARCHAR [Nullable]
+  signed_url: VARCHAR(500) [Nullable]
+  generated_by: BIGINT [FK, Nullable]
+  signed_by: VARCHAR [Nullable]
+  signed_at: TIMESTAMP [Nullable]
+  status: ENUM('draft', 'generated', 'signed', 'completed') [Default: 'generated']
+  notes: TEXT [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "mahasiswa" {
+  + id: BIGINT [PK]
+  --
+  nim: VARCHAR(20) [Unique]
+  nama: VARCHAR(100)
+  email: VARCHAR(100) [Unique]
+  phone: VARCHAR(20)
+  prodi_id: BIGINT [FK]
+  status: ENUM('aktif', 'cuti', 'lulus', 'keluar') [Default: 'aktif']
+  angkatan: YEAR [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+  deleted_at: TIMESTAMP [Nullable]
+}
+
+entity "approval_histories" {
+  + id: BIGINT [PK]
+  --
+  approvable_type: VARCHAR
+  approvable_id: BIGINT
+  action: ENUM('processed', 'approved_prodi', 'rejected_prodi', 'approved_fakultas', 'rejected_fakultas', 'surat_generated', 'printed', 'completed', 'rejected', 'reviewed', 'forwarded', 'signed', 'admin_change_status', 'admin_force_complete', 'admin_reopen')
+  performed_by: BIGINT [FK]
+  notes: TEXT [Nullable]
+  metadata: JSON [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "audit_trails" {
+  + id: BIGINT [PK]
+  --
+  user_id: BIGINT [FK]
+  action: VARCHAR
+  model_type: VARCHAR
+  model_id: BIGINT
+  old_data: JSON [Nullable]
+  new_data: JSON [Nullable]
+  reason: TEXT
+  ip_address: VARCHAR(45) [Nullable]
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+fakultas ||--o{ prodi : "has many"
+prodi ||--o{ users : "has many"
+prodi ||--o{ dosen_wali : "has many"
+prodi ||--o{ mahasiswa : "has many"
+jabatan ||--o{ users : "has many"
+users ||--o{ surat : "created by"
+users ||--o{ surat : "updated by"
+users ||--o{ surat : "deleted by"
+users ||--o{ template_surat : "created by"
+users ||--o{ lampiran : "uploaded by"
+users ||--o{ notifications : "has many"
+users ||--o{ log_aktivitas : "has many"
+users ||--o{ status_histories : "has many"
+users ||--o{ pengajuan_surats : "processed by"
+users ||--o{ pengajuan_surats : "approved by"
+users ||--o{ pengajuan_surats : "rejected by"
+users ||--o{ pengajuan_surats : "approved by prodi"
+users ||--o{ pengajuan_surats : "rejected by prodi"
+users ||--o{ pengajuan_surats : "approved by fakultas"
+users ||--o{ pengajuan_surats : "rejected by fakultas"
+users ||--o{ pengajuan_surats : "printed by"
+users ||--o{ pengajuan_surats : "completed by"
+users ||--o{ surat_generated : "generated by"
+users ||--o{ tracking_histories : "created by"
+users ||--o{ approval_histories : "performed by"
+users ||--o{ audit_trails : "has many"
+jenis_surat ||--o{ surat : "has many"
+jenis_surat ||--o{ template_surat : "has many"
+status_surat ||--o{ status_histories : "has many"
+surat ||--o{ disposisi : "has many"
+surat ||--o{ tracking : "has many"
+surat ||--o{ lampiran : "has many"
+surat ||--o{ status_histories : "has many"
+surat ||--o{ pengajuan_surats : "has one"
+pengajuan_surats ||--o{ surat_generated : "has one"
+pengajuan_surats ||--o{ tracking_histories : "has many"
+pengajuan_surats ||--o{ approval_histories : "approvable"
+barcode_signatures ||--o{ surat_generated : "has many"
+jabatan ||--o{ disposisi_paralel : "dari jabatan"
+jabatan ||--o{ surat : "tujuan jabatan"
+fakultas ||--o{ barcode_signatures : "has many"
+
+@enduml

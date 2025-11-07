@@ -1,0 +1,238 @@
+[
+  {
+    "sid": "/lembar-pernyataan",
+    "title": "LEMBAR PERNYATAAN",
+    "level": 1,
+    "children": []
+  },
+  {
+    "sid": "/kata-pengantar",
+    "title": "KATA PENGANTAR",
+    "level": 1,
+    "children": []
+  },
+  {
+    "sid": "/abstrak",
+    "title": "ABSTRAK",
+    "level": 1,
+    "children": []
+  },
+  {
+    "sid": "/daftar-gambar",
+    "title": "DAFTAR GAMBAR",
+    "level": 1,
+    "children": []
+  },
+  {
+    "sid": "/pendahuluan",
+    "title": "PENDAHULUAN",
+    "level": 1,
+    "children": [
+      {
+        "sid": "/latar-belakang",
+        "title": "Latar Belakang",
+        "level": 2,
+        "parent": "/pendahuluan",
+        "children": []
+      },
+      {
+        "sid": "/identifikasi-masalah",
+        "title": "Identifikasi masalah",
+        "level": 2,
+        "parent": "/pendahuluan",
+        "children": []
+      },
+      {
+        "sid": "/batasan-masalah",
+        "title": "Batasan masalah",
+        "level": 2,
+        "parent": "/pendahuluan",
+        "children": []
+      },
+      {
+        "sid": "/maksud-dan-tujuan",
+        "title": "Maksud dan tujuan",
+        "level": 2,
+        "parent": "/pendahuluan",
+        "children": []
+      },
+      {
+        "sid": "/metode-kerja-praktik",
+        "title": "Metode kerja praktik",
+        "level": 2,
+        "parent": "/pendahuluan",
+        "children": []
+      },
+      {
+        "sid": "/sistematika-penulisan",
+        "title": "Sistematika penulisan",
+        "level": 2,
+        "parent": "/pendahuluan",
+        "children": [
+          {
+            "sid": "/1-bab-1--pendahuluan-bab-ini-menjelaskan-latar-belakang-masalah-rumusan-masalah-batasan-masalah-maksud-dan-tujuan-metodologi-pelaksaan-kerja-praktik-serta-sistematika-penulisan-dari-laporan-akhir",
+            "title": "1. BAB 1 : PENDAHULUAN, Bab ini menjelaskan latar belakang masalah, rumusan masalah, batasan masalah, maksud dan tujuan, metodologi pelaksaan kerja praktik serta sistematika penulisan dari laporan akhir.",
+            "level": 3,
+            "parent": "/sistematika-penulisan",
+            "children": []
+          },
+          {
+            "sid": "/2-bab-2--landasan-teori-bab-ini-menjelaskan-uraian-mengenai-teori--teori-yang-digunakan-dalam-pembangunan-aplikasi-ini",
+            "title": "2. BAB 2 : LANDASAN TEORI, Bab ini menjelaskan uraian mengenai teori – teori yang digunakan dalam pembangunan aplikasi ini.",
+            "level": 3,
+            "parent": "/sistematika-penulisan",
+            "children": []
+          },
+          {
+            "sid": "/3-bab-3--analisis-dan-perancangan-bab-ini-menjelaskan-tentang-sejarah-singkat-perusahaan-strutur-organisasi-analisis-prosedur-sistem-yang-sedang-berjalan-evaluasi-sistem-perancangan-sistem-yang-diusulkan",
+            "title": "3. BAB 3 : ANALISIS DAN PERANCANGAN, Bab ini menjelaskan tentang sejarah singkat perusahaan, strutur organisasi, analisis prosedur sistem yang sedang berjalan, evaluasi sistem, perancangan sistem yang diusulkan.",
+            "level": 3,
+            "parent": "/sistematika-penulisan",
+            "children": []
+          },
+          {
+            "sid": "/4-bab-4--implementasi-dan-pengujian-bab-ini-menjelaskan-tentang-implementasi-dari-hasil-perancangan-untuk-menghasilkan-aplikasi",
+            "title": "4. BAB 4 : IMPLEMENTASI DAN PENGUJIAN, Bab ini menjelaskan tentang implementasi dari hasil perancangan untuk menghasilkan aplikasi.",
+            "level": 3,
+            "parent": "/sistematika-penulisan",
+            "children": []
+          },
+          {
+            "sid": "/5-bab-5--kesimpulan-dan-saran-bab-ini-memberikan-kesimpulan-pembangunan-aplikasi-yang-telah-dilakukan-serta-saran-untuk-mengembangkan-dan-perbaikan-aplikasi-yang-dapat-dilakukan",
+            "title": "5. BAB 5 : KESIMPULAN DAN SARAN, Bab ini memberikan kesimpulan pembangunan aplikasi yang telah dilakukan serta saran untuk mengembangkan dan perbaikan aplikasi yang dapat dilakukan.",
+            "level": 3,
+            "parent": "/sistematika-penulisan",
+            "children": []
+          },
+          {
+            "sid": "/6-daftar-pustaka--daftar-pustaka-merupakan-suatu-daftar-yang-didalamnya-mencatumkan-nama-pengarang-judul-buku-penerbit-tahun-terbit-dan-hal-hal-lainnya-yang-terkait-hal-ini-dibuat-untuk-mempermudah-pembaca-yang-ingin-meninjau-lebih-jauh-tentang-apa-yang-sudah-ditulis-dan-sebagai-acuan-untuk-melakukan-pengecakan-apakah-sudah-sesuai-dengan-buku-yang-tertera-dalam-daftar-pustaka",
+            "title": "6. DAFTAR PUSTAKA : Daftar pustaka merupakan suatu daftar yang didalamnya mencatumkan nama pengarang, judul buku, penerbit, tahun terbit dan hal-hal lainnya yang terkait. Hal ini dibuat untuk mempermudah pembaca yang ingin meninjau lebih jauh tentang apa yang sudah ditulis dan sebagai acuan untuk melakukan pengecakan apakah sudah sesuai dengan buku yang tertera dalam daftar pustaka.",
+            "level": 3,
+            "parent": "/sistematika-penulisan",
+            "children": []
+          },
+          {
+            "sid": "/7-lampiran--lampiran-berisi-keterangan-tambahan-yang-berkaitan-dengan-isi-dokumen-keterangan-tambahan-ini-dimaksudkan-agar-pembaca-mendapat-gambaran-lebih-menyeluruh-akan-proses-dari-penyusunan-dokumen",
+            "title": "7. LAMPIRAN : Lampiran berisi keterangan tambahan yang berkaitan dengan isi dokumen. Keterangan tambahan ini dimaksudkan agar pembaca mendapat gambaran lebih menyeluruh akan proses dari penyusunan dokumen",
+            "level": 3,
+            "parent": "/sistematika-penulisan",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "sid": "/landasan-teori",
+    "title": "LANDASAN TEORI",
+    "level": 1,
+    "children": [
+      {
+        "sid": "/waterfall",
+        "title": "Waterfall",
+        "level": 2,
+        "parent": "/landasan-teori",
+        "children": []
+      }
+    ]
+  },
+  {
+    "sid": "/analisis-dan-perancangan",
+    "title": "ANALISIS DAN PERANCANGAN",
+    "level": 1,
+    "children": [
+      {
+        "sid": "/latar-belakang-perusahaan",
+        "title": "Latar belakang perusahaan",
+        "level": 2,
+        "parent": "/analisis-dan-perancangan",
+        "children": []
+      },
+      {
+        "sid": "/visi-dan-misi",
+        "title": "Visi dan Misi",
+        "level": 2,
+        "parent": "/analisis-dan-perancangan",
+        "children": []
+      },
+      {
+        "sid": "/analisis-sistem-yang-berjalan",
+        "title": "Analisis sistem yang berjalan",
+        "level": 2,
+        "parent": "/analisis-dan-perancangan",
+        "children": []
+      },
+      {
+        "sid": "/analisis-kebutuhan-sistem",
+        "title": "Analisis kebutuhan sistem",
+        "level": 2,
+        "parent": "/analisis-dan-perancangan",
+        "children": []
+      },
+      {
+        "sid": "/perancangan-sistem",
+        "title": "Perancangan sistem",
+        "level": 2,
+        "parent": "/analisis-dan-perancangan",
+        "children": [
+          {
+            "sid": "/rancangan-proses",
+            "title": "Rancangan proses",
+            "level": 3,
+            "parent": "/perancangan-sistem",
+            "children": []
+          },
+          {
+            "sid": "/sequence-diagram",
+            "title": "Sequence diagram",
+            "level": 3,
+            "parent": "/perancangan-sistem",
+            "children": []
+          },
+          {
+            "sid": "/activity-diagram",
+            "title": "Activity diagram",
+            "level": 3,
+            "parent": "/perancangan-sistem",
+            "children": []
+          },
+          {
+            "sid": "/usecase-diagram",
+            "title": "Usecase diagram",
+            "level": 3,
+            "parent": "/perancangan-sistem",
+            "children": [
+              {
+                "sid": "/usecase-scenario",
+                "title": "Usecase Scenario",
+                "level": 4,
+                "parent": "/usecase-diagram",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sid": "/antarmuka",
+        "title": "Antarmuka",
+        "level": 2,
+        "parent": "/analisis-dan-perancangan",
+        "children": []
+      },
+      {
+        "sid": "/data",
+        "title": "Data",
+        "level": 2,
+        "parent": "/analisis-dan-perancangan",
+        "children": []
+      }
+    ]
+  },
+  {
+    "sid": "/implementasi-dan-pengujian",
+    "title": "IMPLEMENTASI DAN PENGUJIAN",
+    "level": 1,
+    "children": []
+  }
+]

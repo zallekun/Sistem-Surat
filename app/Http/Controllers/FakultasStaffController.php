@@ -25,7 +25,7 @@ class FakultasStaffController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
-        $user->load('prodi.fakultas', 'role');
+        $user->load('prodi.fakultas', 'roles');
         
         $fakultasId = $user->prodi?->fakultas_id;
         if (!$fakultasId) {
@@ -177,6 +177,12 @@ class FakultasStaffController extends Controller
         // Combine and sort
         $allItems = $pengajuanItems->concat($suratItems)->sortByDesc('created_at')->values();
         
+        if ($request->status) {
+            $allItems = $allItems->filter(function ($item) use ($request) {
+                return $item->currentStatus->kode_status == $request->status;
+            });
+        }
+
         // Manual pagination
         $perPage = 15;
         $currentPage = intval(request()->get('page', 1));
@@ -186,12 +192,20 @@ class FakultasStaffController extends Controller
         
         // Get filter options
         $prodis = \App\Models\Prodi::where('fakultas_id', $fakultasId)->get();
-        $statuses = StatusSurat::whereIn('kode_status', [
-            'disetujui_kaprodi', 
-            'diproses_fakultas', 
-            'disetujui_fakultas',
-            'ditolak_fakultas'
-        ])->get();
+        
+        $statuses = PengajuanSurat::query()
+            ->select('status')
+            ->whereNotNull('status')
+            ->distinct()
+            ->pluck('status')
+            ->map(function ($status) {
+                return (object)[
+                    'kode_status' => $status,
+                    'nama_status' => ucfirst(str_replace('_', ' ', $status))
+                ];
+            })
+            ->sortBy('nama_status')
+            ->values();
         
         // Create pagination info object
         $paginationInfo = (object)[

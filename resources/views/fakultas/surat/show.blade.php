@@ -141,6 +141,23 @@
 
             <!-- Additional Data Section -->
             @if($additionalData)
+                @php
+                    $actionTranslations = [
+                        'approved_prodi' => 'Disetujui oleh Prodi',
+                        'rejected_prodi' => 'Ditolak oleh Prodi',
+                        'pengantar_generated' => 'Surat Pengantar Dibuat',
+                        'approved_fakultas' => 'Disetujui oleh Fakultas',
+                        'rejected_fakultas' => 'Ditolak oleh Fakultas',
+                        'sedang_ditandatangani' => 'Sedang Ditandatangani',
+                        'completed' => 'Selesai',
+                        'admin_change_status' => 'Status Diubah oleh Admin',
+                        'admin_force_complete' => 'Penyelesaian Dipaksa oleh Admin',
+                        'admin_reopen' => 'Dibuka Kembali oleh Admin',
+                        'surat_generated' => 'Surat Dibuat',
+                        'printed' => 'Surat Dicetak',
+                        'submitted' => 'Diajukan',
+                    ];
+                @endphp
                 <div class="mb-6">
                     <h3 class="font-semibold text-gray-800 mb-3">
                         <i class="fas fa-list-alt mr-2"></i>Data Tambahan
@@ -284,6 +301,103 @@
                     {{-- Add other letter types (TA, SKM) as needed --}}
                 </div>
             @endif
+
+            <!-- Timeline Section -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-history mr-2"></i>Riwayat Perjalanan Surat
+                </h3>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="flow-root">
+                        <ul class="-mb-8">
+                            @if ($surat->type === 'pengajuan' && $surat->approvalHistories && $surat->approvalHistories->count() > 0)
+                                @foreach($surat->approvalHistories->sortBy('created_at') as $history)
+                                <li>
+                                    <div class="relative pb-8">
+                                        @if(!$loop->last)
+                                            <span class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-200"></span>
+                                        @endif
+                                        <div class="relative flex space-x-3">
+                                            <div>
+                                                <span class="h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white
+                                                    {{ str_contains($history->action, 'approve') ? 'bg-green-500' : (str_contains($history->action, 'reject') ? 'bg-red-500' : 'bg-blue-500') }}">
+                                                    <i class="fas {{ str_contains($history->action, 'approve') ? 'fa-check' : (str_contains($history->action, 'reject') ? 'fa-times' : 'fa-info') }} text-white text-xs"></i>
+                                                </span>
+                                            </div>
+                                            <div class="flex-1 min-w-0">
+                                                <div>
+                                                    <p class="text-sm font-medium text-gray-900">
+                                                        {{ $actionTranslations[$history->action] ?? ucfirst(str_replace('_', ' ', $history->action)) }} oleh {{ $history->performedBy->name ?? 'System' }}
+                                                    </p>
+                                                    <p class="text-xs text-gray-500 mt-0.5">
+                                                        {{ $history->created_at->format('d F Y, H:i') }}
+                                                    </p>
+                                                </div>
+                                                @if($history->notes)
+                                                    <div class="mt-2 text-sm text-gray-700 bg-white p-2 rounded border">
+                                                        {{ $history->notes }}
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                @endforeach
+                            @elseif ($surat->type === 'surat' && $surat->statusHistories && $surat->statusHistories->count() > 0)
+                                @foreach($surat->statusHistories->sortBy('created_at') as $history)
+                                <li>
+                                    <div class="relative pb-8">
+                                        @if(!$loop->last)
+                                            <span class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-200"></span>
+                                        @endif
+                                        <div class="relative flex space-x-3">
+                                            <div>
+                                                <span class="h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white
+                                                    {{ str_contains($history->status->kode_status, 'disetujui') ? 'bg-green-500' : (str_contains($history->status->kode_status, 'ditolak') ? 'bg-red-500' : 'bg-blue-500') }}">
+                                                    <i class="fas {{ str_contains($history->status->kode_status, 'disetujui') ? 'fa-check' : (str_contains($history->status->kode_status, 'ditolak') ? 'fa-times' : 'fa-info') }} text-white text-xs"></i>
+                                                </span>
+                                            </div>
+                                            <div class="flex-1 min-w-0">
+                                                <div>
+                                                    <p class="text-sm font-medium text-gray-900">
+                                                        {{ $history->status->nama_status }} oleh {{ $history->user->name ?? 'System' }}
+                                                    </p>
+                                                    <p class="text-xs text-gray-500 mt-0.5">
+                                                        {{ $history->created_at->format('d F Y, H:i') }}
+                                                    </p>
+                                                </div>
+                                                @if($history->keterangan)
+                                                    <div class="mt-2 text-sm text-gray-700 bg-white p-2 rounded border">
+                                                        {{ $history->keterangan }}
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                @endforeach
+                            @else
+                                <li>
+                                    <div class="relative pb-8">
+                                        <div class="relative flex space-x-3">
+                                            <div>
+                                                <span class="h-8 w-8 rounded-full bg-gray-400 flex items-center justify-center ring-8 ring-white">
+                                                    <i class="fas fa-hourglass-start text-white text-xs"></i>
+                                                </span>
+                                            </div>
+                                            <div class="flex-1 min-w-0">
+                                                <p class="text-sm text-gray-500">
+                                                    Belum ada riwayat perjalanan untuk surat ini.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
             <!-- Surat Pengantar (untuk KP/TA) -->
             @if($pengajuan && in_array($jenisSurat->kode_surat, ['KP', 'TA']) && $pengajuan->surat_pengantar_url)

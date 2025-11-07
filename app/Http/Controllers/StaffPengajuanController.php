@@ -107,6 +107,16 @@ class StaffPengajuanController extends Controller
             'completed' => $completedCount,
             'rejected' => $baseCountQuery->clone()->whereIn('status', ['rejected_prodi', 'rejected_fakultas'])->count(),
         ];
+
+        $statuses = PengajuanSurat::query()
+            ->select('status')
+            ->whereNotNull('status')
+            ->distinct()
+            ->pluck('status')
+            ->mapWithKeys(function ($status) {
+                return [$status => ucfirst(str_replace('_', ' ', $status))];
+            })
+            ->all();
         
         return view('staff.pengajuan.index', compact(
             'pengajuans', 
@@ -114,7 +124,8 @@ class StaffPengajuanController extends Controller
             'statusCounts',
             'pendingCount',
             'approvedCount', 
-            'completedCount'
+            'completedCount',
+            'statuses'
         ));
     }
     

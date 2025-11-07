@@ -75,15 +75,21 @@ class AdminPengajuanController extends Controller
         $prodis = Prodi::all();
         $jenisSurat = JenisSurat::all();
         
-        // Status options
-        $statuses = [
-            'pending' => 'Pending',
-            'approved_prodi' => 'Approved Prodi',
-            'approved_fakultas' => 'Approved Fakultas',
-            'completed' => 'Completed',
-            'rejected_prodi' => 'Rejected Prodi',
-            'rejected_fakultas' => 'Rejected Fakultas',
-        ];
+        // Status options - dynamic from DB
+        $statuses = PengajuanSurat::query()
+            ->select('status')
+            ->whereNotNull('status')
+            ->distinct()
+            ->pluck('status')
+            ->mapWithKeys(function ($status) {
+                return [$status => ucfirst(str_replace('_', ' ', $status))];
+            })
+            ->sortBy(function ($label, $key) {
+                // Custom sort order if needed
+                $order = ['pending' => 1, 'approved_prodi' => 2, 'approved_fakultas' => 3, 'completed' => 4];
+                return $order[$key] ?? 99;
+            })
+            ->all();
         
         return view('admin.pengajuan.index', compact(
             'pengajuans',
@@ -115,12 +121,23 @@ class AdminPengajuanController extends Controller
                    && $pengajuan->updated_at->lt(now()->subDays(3));
         
         $stuckDays = $isStuck ? $pengajuan->updated_at->diffInDays(now()) : 0;
+
+        $statuses = PengajuanSurat::query()
+            ->select('status')
+            ->whereNotNull('status')
+            ->distinct()
+            ->pluck('status')
+            ->mapWithKeys(function ($status) {
+                return [$status => ucfirst(str_replace('_', ' ', $status))];
+            })
+            ->all();
         
         return view('admin.pengajuan.show', compact(
             'pengajuan',
             'additionalData',
             'isStuck',
-            'stuckDays'
+            'stuckDays',
+            'statuses'
         ));
     }
     
@@ -259,7 +276,7 @@ class AdminPengajuanController extends Controller
             // Log to approval_histories
             $pengajuan->logApproval(
                 action: 'admin_force_complete',
-                notes: 'Admin force complete: ' . $request->reason
+                notes: 'Penyelesaian dipaksa oleh Admin: ' . $request->reason
             );
             
             // Log to audit trail
@@ -341,7 +358,7 @@ class AdminPengajuanController extends Controller
             // Log to approval_histories
             $pengajuan->logApproval(
                 action: 'admin_reopen',
-                notes: 'Admin reopen to ' . $request->reset_to . ': ' . $request->reason
+                notes: 'Dibuka kembali oleh Admin ke status ' . $request->reset_to . ': ' . $request->reason
             );
             
             // Log to audit trail
@@ -385,9 +402,21 @@ class AdminPengajuanController extends Controller
      */
     public function changeStatus(Request $request, $id)
     {
+        Log::info('Admin change status request received', [
+            'pengajuan_id' => $id,
+            'request_data' => $request->all(),
+        ]);
+
+        $allowed_statuses = PengajuanSurat::query()
+            ->select('status')
+            ->whereNotNull('status')
+            ->distinct()
+            ->pluck('status')
+            ->all();
+
         $request->validate([
             'reason' => 'required|string|max:500',
-            'new_status' => 'required|in:pending,approved_prodi,approved_fakultas,completed,rejected_prodi,rejected_fakultas',
+            'new_status' => 'required|in:' . implode(',', $allowed_statuses),
         ]);
         
         $pengajuan = PengajuanSurat::withTrashed()->findOrFail($id);
@@ -396,15 +425,25 @@ class AdminPengajuanController extends Controller
             DB::beginTransaction();
             
             $oldStatus = $pengajuan->status;
+            Log::info('Changing status for pengajuan', [
+                'pengajuan_id' => $id,
+                'old_status' => $oldStatus,
+                'new_status' => $request->new_status,
+            ]);
             
-            $pengajuan->update([
+            $updateResult = $pengajuan->update([
                 'status' => $request->new_status,
+            ]);
+
+            Log::info('Pengajuan status update result', [
+                'pengajuan_id' => $id,
+                'update_result' => $updateResult,
             ]);
             
             // Log to approval_histories
             $pengajuan->logApproval(
                 action: 'admin_change_status',
-                notes: "Admin change status from {$oldStatus} to {$request->new_status}: {$request->reason}"
+                notes: "Status diubah oleh Admin dari {$oldStatus} menjadi {$request->new_status}: {$request->reason}"
             );
             
             // Log to audit trail

@@ -539,28 +539,7 @@ public function canPrintSurat(): bool
         }
         return null;
     }
-public function getNimAttribute($value)
-{
-    // If mahasiswa relationship is loaded, use it
-    if ($this->relationLoaded('mahasiswa') && $this->mahasiswa) {
-        return $this->mahasiswa->nim;
-    }
-    
-    // Otherwise return direct attribute (for backward compatibility during migration)
-    return $value ?? $this->attributes['nim'] ?? null;
-}
 
-/**
- * Get nama from mahasiswa relationship
- */
-public function getNamaMahasiswaAttribute($value)
-{
-    if ($this->relationLoaded('mahasiswa') && $this->mahasiswa) {
-        return $this->mahasiswa->nama;
-    }
-    
-    return $value ?? $this->attributes['nama_mahasiswa'] ?? null;
-}
 
 
 

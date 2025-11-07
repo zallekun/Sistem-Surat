@@ -166,6 +166,23 @@
                 </div>
 
                 <!-- Detail Keperluan -->
+                @php
+                    $actionTranslations = [
+                        'approved_prodi' => 'Disetujui oleh Prodi',
+                        'rejected_prodi' => 'Ditolak oleh Prodi',
+                        'pengantar_generated' => 'Surat Pengantar Dibuat',
+                        'approved_fakultas' => 'Disetujui oleh Fakultas',
+                        'rejected_fakultas' => 'Ditolak oleh Fakultas',
+                        'sedang_ditandatangani' => 'Sedang Ditandatangani',
+                        'completed' => 'Selesai',
+                        'admin_change_status' => 'Status Diubah oleh Admin',
+                        'admin_force_complete' => 'Penyelesaian Dipaksa oleh Admin',
+                        'admin_reopen' => 'Dibuka Kembali oleh Admin',
+                        'surat_generated' => 'Surat Dibuat',
+                        'printed' => 'Surat Dicetak',
+                        'submitted' => 'Diajukan',
+                    ];
+                @endphp
                 <div class="bg-white shadow-sm rounded-xl overflow-hidden">
                     <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
                         <h3 class="text-lg font-semibold text-gray-900">Detail Keperluan</h3>
@@ -250,7 +267,7 @@
                 @if($pengajuan->approvalHistories && $pengajuan->approvalHistories->count() > 0)
                 <div class="bg-white shadow-sm rounded-xl overflow-hidden">
                     <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
-                        <h3 class="text-lg font-semibold text-gray-900">Timeline Approval</h3>
+                        <h3 class="text-lg font-semibold text-gray-900">Riwayat Perjalanan Surat</h3>
                     </div>
                     <div class="p-6">
                         <div class="flow-root">
@@ -264,14 +281,14 @@
                                         <div class="relative flex space-x-3">
                                             <div>
                                                 <span class="h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white
-                                                    {{ $history->action == 'approved' ? 'bg-green-500' : ($history->action == 'rejected' ? 'bg-red-500' : 'bg-blue-500') }}">
-                                                    <i class="fas {{ $history->action == 'approved' ? 'fa-check' : ($history->action == 'rejected' ? 'fa-times' : 'fa-clock') }} text-white text-xs"></i>
+                                                    {{ str_contains($history->action, 'approve') ? 'bg-green-500' : (str_contains($history->action, 'reject') ? 'bg-red-500' : 'bg-blue-500') }}">
+                                                    <i class="fas {{ str_contains($history->action, 'approve') ? 'fa-check' : (str_contains($history->action, 'reject') ? 'fa-times' : 'fa-info') }} text-white text-xs"></i>
                                                 </span>
                                             </div>
                                             <div class="flex-1 min-w-0">
                                                 <div>
                                                     <p class="text-sm font-medium text-gray-900">
-                                                        {{ ucfirst($history->action) }} oleh {{ $history->performedBy->name ?? 'System' }}
+                                                        {{ $actionTranslations[$history->action] ?? ucfirst(str_replace('_', ' ', $history->action)) }} oleh {{ $history->performedBy->name ?? 'System' }}
                                                     </p>
                                                     <p class="text-xs text-gray-500 mt-0.5">
                                                         {{ $history->created_at->format('d F Y, H:i') }}
@@ -375,12 +392,9 @@
                 <label class="block text-sm font-medium text-gray-700 mb-2">Status Baru</label>
                 <select name="new_status" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
                     <option value="">-- Pilih Status --</option>
-                    <option value="pending">Pending</option>
-                    <option value="approved_prodi">Approved Prodi</option>
-                    <option value="approved_fakultas">Approved Fakultas</option>
-                    <option value="completed">Completed</option>
-                    <option value="rejected_prodi">Rejected Prodi</option>
-                    <option value="rejected_fakultas">Rejected Fakultas</option>
+                    @foreach($statuses as $key => $label)
+                        <option value="{{ $key }}">{{ $label }}</option>
+                    @endforeach
                 </select>
             </div>
 

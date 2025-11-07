@@ -430,6 +430,106 @@
             </div>
         </div>
 
+        <!-- Additional Data Card -->
+        @if(!empty($additionalData))
+        <div class="card">
+            <div class="card-header">
+                <h3 style="font-size: 1.25rem; font-weight: 700;">
+                    <i class="fas fa-list-alt"></i>
+                    Informasi Tambahan
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-info-circle info-icon"></i>
+                        <div>
+                            <div class="info-label">Semester</div>
+                            <div class="info-value">{{ $additionalData['semester'] ?? 'N/A' }}</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar-alt info-icon"></i>
+                        <div>
+                            <div class="info-label">Tahun Akademik</div>
+                            <div class="info-value">{{ $additionalData['tahun_akademik'] ?? 'N/A' }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                @if(isset($additionalData['orang_tua']))
+                <div class="note-box mt-4">
+                    <div class="note-title">
+                        <i class="fas fa-user-shield" style="color: #3b82f6;"></i>
+                        Informasi Orang Tua
+                    </div>
+                    <div class="info-grid mt-2">
+                        <div class="info-item">
+                            <div class="info-label">Nama</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['nama'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">NIP</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['nip'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Jabatan</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['jabatan'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Pekerjaan</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['pekerjaan'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Alamat Rumah</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['alamat_rumah'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tempat Lahir</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['tempat_lahir'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tanggal Lahir</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['tanggal_lahir'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Alamat Instansi</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['alamat_instansi'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Pangkat Golongan</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['pangkat_golongan'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Pendidikan Terakhir</div>
+                            <div class="info-value">{{ $additionalData['orang_tua']['pendidikan_terakhir'] ?? 'N/A' }}</div>
+                        </div>
+                    </div>
+                </div>
+                @endif
+
+                @if(isset($additionalData['dosen_wali']))
+                <div class="note-box mt-4">
+                    <div class="note-title">
+                        <i class="fas fa-user-tie" style="color: #3b82f6;"></i>
+                        Dosen Wali
+                    </div>
+                    <div class="info-grid mt-2">
+                        <div class="info-item">
+                            <div class="info-label">Nama</div>
+                            <div class="info-value">{{ $additionalData['dosen_wali']['nama'] ?? 'N/A' }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">NID</div>
+                            <div class="info-value">{{ $additionalData['dosen_wali']['nid'] ?? 'N/A' }}</div>
+                        </div>
+                    </div>
+                </div>
+                @endif
+            </div>
+        </div>
+        @endif
+
         <!-- Completed Alert -->
         @if($pengajuan->status == 'completed' && $pengajuan->suratGenerated)
         <div class="alert alert-success">

@@ -188,6 +188,38 @@
                             @endif
                         @endif
 
+                        {{-- SURAT MAHASISWA AKTIF --}}
+                        @if(($jenisSurat->kode_surat ?? '') === 'MA' && isset($additionalData['orang_tua']))
+                            <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200 mb-4">
+                                <h4 class="font-medium text-yellow-800 mb-3 text-sm flex items-center">
+                                    <i class="fas fa-user-shield mr-2"></i>
+                                    Informasi Orang Tua
+                                </h4>
+                                <div class="grid md:grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-700">Nama:</span>
+                                        <div class="font-medium text-gray-900">{{ $additionalData['orang_tua']['nama'] ?? '-' }}</div>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-700">Tempat, Tanggal Lahir:</span>
+                                        <div class="text-gray-900">{{ $additionalData['orang_tua']['tempat_lahir'] ?? '-' }}, {{ $additionalData['orang_tua']['tanggal_lahir'] ?? '-' }}</div>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-700">Pekerjaan:</span>
+                                        <div class="text-gray-900">{{ $additionalData['orang_tua']['pekerjaan'] ?? '-' }}</div>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-700">Pendidikan Terakhir:</span>
+                                        <div class="text-gray-900">{{ $additionalData['orang_tua']['pendidikan_terakhir'] ?? '-' }}</div>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <span class="text-gray-700">Alamat:</span>
+                                        <div class="text-gray-900">{{ $additionalData['orang_tua']['alamat_rumah'] ?? '-' }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+
                         {{-- SURAT TUGAS AKHIR --}}
                         @if(($jenisSurat->kode_surat ?? '') === 'TA' && isset($additionalData['tugas_akhir']))
                             <!-- Info Tugas Akhir -->
